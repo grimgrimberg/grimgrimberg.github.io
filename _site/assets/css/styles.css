@@ -1,0 +1,31 @@
+/* Add Tailwind CSS via CDN */
+@import url('https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css');
+
+/* Custom styles */
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #1e3c72, #2a5298); /* Cool blue gradient */
+  background-attachment: fixed; /* Ensure the background stays fixed during scrolling */
+  color: #fff; /* Adjust text color for better contrast */
+  margin: 0;
+  padding: 0;
+}
+
+/* Ensure typography is accessible */
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  color: #1a202c;
+  line-height: 1.5;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Add responsive container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}

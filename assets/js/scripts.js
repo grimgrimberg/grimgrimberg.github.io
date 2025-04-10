@@ -11,9 +11,9 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   });
 });
 
-// Back-to-top button functionality
+// Ensure back-to-top button visibility
 const backToTopButton = document.createElement('button');
-backToTopButton.textContent = '↑';
+backToTopButton.textContent = '\u2191';
 backToTopButton.className = 'fixed bottom-4 right-4 bg-blue-500 text-white p-2 rounded-full hidden';
 document.body.appendChild(backToTopButton);
 
@@ -112,9 +112,9 @@ lottieScript.onload = () => {
     gooseContainer.style.width = '150px';
     gooseContainer.style.height = '150px';
     gooseContainer.style.zIndex = '1000';
-    gooseContainer.style.left = '0'; // Move to the left
+    gooseContainer.style.left = '50%';
     gooseContainer.style.top = 'auto';
-    gooseContainer.style.bottom = '0';
+    gooseContainer.style.bottom = '15%';
     gooseContainer.style.transform = 'translateX(-50%)';
     document.body.appendChild(gooseContainer);
 
@@ -209,28 +209,44 @@ clippyScript.onload = () => {
     });
 };
 
-// Scroll Animation Logic
-document.addEventListener('DOMContentLoaded', () => {
-    // Apply scroll-animation class to all paragraphs
-    const paragraphs = document.querySelectorAll('p');
-    paragraphs.forEach(p => p.classList.add('scroll-animation'));
+// Add scroll animation logic
+const scrollElements = document.querySelectorAll('.scroll-animation');
 
-    // Create intersection observer for scroll animations
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-            } else {
-                entry.target.classList.remove('visible');
-            }
-        });
-    }, {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    });
+const elementInView = (el, offset = 1) => {
+  const elementTop = el.getBoundingClientRect().top;
+  return (
+    elementTop <= 
+    (window.innerHeight || document.documentElement.clientHeight) / offset
+  );
+};
 
-    // Observe all elements with scroll-animation class
-    document.querySelectorAll('.scroll-animation').forEach(el => {
-        observer.observe(el);
-    });
+const displayScrollElement = (element) => {
+  element.classList.add('visible');
+};
+
+const hideScrollElement = (element) => {
+  element.classList.remove('visible');
+};
+
+const handleScrollAnimation = () => {
+  scrollElements.forEach((el) => {
+    if (elementInView(el, 1.25)) {
+      displayScrollElement(el);
+    } else {
+      hideScrollElement(el);
+    }
+  });
+};
+
+window.addEventListener('scroll', () => {
+  handleScrollAnimation();
+});
+
+// Trigger animation on page load
+handleScrollAnimation();
+
+// Apply scroll-animation class to all paragraphs
+const paragraphs = document.querySelectorAll('p');
+paragraphs.forEach((p) => {
+  p.classList.add('scroll-animation');
 });
