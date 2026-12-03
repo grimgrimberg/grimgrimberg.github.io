@@ -105,7 +105,12 @@ function selectLab(mode, updateHash = false) {
     lab.send(mode);
     if (mode !== 'reconstruction') unloadReconstruction();
     if (driving) driving.hidden = mode !== 'drive';
-    if (experiments) experiments.hidden = !['space','perception'].includes(mode);
+    if (experiments) {
+        experiments.hidden = !['space', 'perception'].includes(mode);
+        if (!experiments.hidden) {
+            experiments.setAttribute('aria-labelledby', mode === 'space' ? 'experiment-title' : 'perception-title');
+        }
+    }
     if (reconstruction) reconstruction.hidden = mode !== 'reconstruction';
     if (brainLab) brainLab.hidden = mode !== 'brain';
     if (mode === 'brain') openBrainLab();
@@ -120,12 +125,16 @@ function selectLab(mode, updateHash = false) {
 const chooseLab = (mode) => {
     labChosenByVisitor = true;
     selectLab(mode, true);
+    loadLabScene(mode);
 };
 document.querySelectorAll('[data-lab-mode]').forEach(button => button.addEventListener('click', () => chooseLab(button.dataset.labMode)));
 document.querySelectorAll('[data-lab-target]').forEach(link => link.addEventListener('click', () => chooseLab(link.dataset.labTarget), {capture:true}));
 function readHash() {
     const mode = Object.keys(LAB_HASHES).find(key => '#' + LAB_HASHES[key] === location.hash);
-    if (mode) { selectLab(mode); requestAnimationFrame(() => document.getElementById('lab-picker')?.scrollIntoView({block:'start',behavior:'instant'})); }
+    if (!mode) return;
+    selectLab(mode);
+    loadLabScene(mode);
+    requestAnimationFrame(() => document.getElementById('lab-picker')?.scrollIntoView({block:'start',behavior:'instant'}));
 }
 window.addEventListener('hashchange', readHash);
 window.addEventListener('load', () => {
@@ -151,29 +160,32 @@ const readingObserver = new IntersectionObserver(entries => {
 }, {rootMargin:'-80px 0px -35% 0px'});
 document.querySelectorAll('#hero, #about, #contact, #lab-picker, .path-playground').forEach(el => readingObserver.observe(el));
 
-// three.js is ~750 KB, so the scenes load when a lab gets close or the page goes idle, never before first paint.
-// Each scene has its own loader, so one failure no longer reports the other as broken, and a failed one retries.
+// Each simulation has its own loader so a failed import only affects that simulation.
 function loadScene(loader, path, statusId) {
     if (!loader.send('load')) return;
+    const status = document.getElementById(statusId);
+    status.textContent = 'Loading the interactive preview…';
     import(path)
         .then(() => loader.send('resolve'))
         .catch(() => {
             loader.send('reject');
-            const status = document.getElementById(statusId);
-            if (status) status.textContent = 'This lab failed to load. Scroll back here or refresh to try again.';
+            status.textContent = 'This lab failed to load. Scroll back here or refresh to try again.';
         });
 }
-function loadLabScenes() {
-    loadScene(driveScene, './path-playground.js?v=20261108', 'path-status');
-    loadScene(experimentScene, './lab-experiments.js?v=20261108', 'experiment-status');
+
+function loadLabScene(mode) {
+    if (mode === 'drive') {
+        loadScene(driveScene, './path-playground.js?v=20261108', 'path-status');
+    } else if (mode === 'space' || mode === 'perception') {
+        loadScene(experimentScene, './lab-experiments.js?v=20261203', 'experiment-status');
+    }
 }
+
+// Give the selected simulation time to load before its controls enter view.
 const labLoadObserver = new IntersectionObserver(entries => {
-    if (entries.some(entry => entry.isIntersecting)) loadLabScenes();
-}, {rootMargin:'1200px 0px'});
-document.querySelectorAll('#lab-picker, .path-playground').forEach(el => labLoadObserver.observe(el));
-const scheduleIdleLoad = () => ('requestIdleCallback' in window ? requestIdleCallback(loadLabScenes, {timeout:4000}) : setTimeout(loadLabScenes, 2500));
-if (document.readyState === 'complete') scheduleIdleLoad();
-else window.addEventListener('load', scheduleIdleLoad, {once:true});
+    if (entries.some(entry => entry.isIntersecting && !entry.target.hidden)) loadLabScene(lab.state);
+}, {rootMargin:'600px 0px'});
+document.querySelectorAll('#lab-picker, #path-playground, #experiment-playground').forEach(panel => labLoadObserver.observe(panel));
 document.addEventListener('visibilitychange', () => {
     if (document.hidden) unloadReconstruction('Viewer closed while this tab was hidden. Load it again to continue.');
 });

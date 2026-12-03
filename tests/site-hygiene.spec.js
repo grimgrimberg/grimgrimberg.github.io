@@ -53,8 +53,11 @@ test.describe('site hygiene', () => {
                 const markdown = await context.request.get(markdownPath);
                 expect(markdown.status()).toBe(200);
                 const text = await markdown.text();
-                expect(text).toMatch(/^# [^\r\n]+/);
-                expect(text).toContain(`https://grimgrimberg.github.io${htmlPath}`);
+                const frontmatter = /^---\r?\n([\s\S]+?)\r?\n---\r?\n\r?\n# [^\r\n]+/.exec(text);
+                expect(frontmatter, `${markdownPath} should have metadata followed by a heading`).not.toBeNull();
+                expect(frontmatter[1]).toMatch(/^title: "[^"\r\n]+"/m);
+                expect(frontmatter[1]).toMatch(/^description: "[^"\r\n]+"/m);
+                expect(frontmatter[1]).toContain(`canonical: "https://grimgrimberg.github.io${htmlPath}"`);
                 expect(guideText).toContain(`https://grimgrimberg.github.io${markdownPath}`);
             }
 
@@ -63,6 +66,38 @@ test.describe('site hygiene', () => {
         } finally {
             await context.close();
         }
+    });
+
+    test('homepage only downloads the selected simulation when needed', async ({ page }) => {
+        const scripts = [];
+        page.on('request', request => {
+            scripts.push(new URL(request.url()).pathname);
+        });
+        await page.goto('/');
+        // Give the previous idle timer enough time to fire if it is reintroduced.
+        await page.waitForTimeout(4500);
+        expect(scripts).not.toContain('/assets/vendor/three/three.module.min.js');
+        expect(scripts).not.toContain('/assets/js/path-playground.js');
+        expect(scripts).not.toContain('/assets/js/lab-experiments.js');
+
+        await page.locator('#lab-picker').scrollIntoViewIfNeeded();
+        await expect(page.locator('html')).toHaveAttribute('data-lab-drive-state', 'ready');
+        expect(scripts).toContain('/assets/js/path-playground.js');
+        expect(scripts).not.toContain('/assets/js/lab-experiments.js');
+
+        await page.locator('[data-lab-mode="perception"]').click();
+        await expect(page.locator('#experiment-playground')).toHaveAttribute('aria-labelledby', 'perception-title');
+        await expect(page.locator('html')).toHaveAttribute('data-lab-experiments-state', 'ready');
+        expect(scripts).toContain('/assets/js/lab-experiments.js');
+    });
+
+    test('mobile links deep inside the driving lab still load it', async ({ page }) => {
+        await page.setViewportSize({ width: 390, height: 844 });
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.goto('/#path-play-toggle');
+        await expect(page.locator('#path-play-toggle')).toBeInViewport();
+        await expect(page.locator('html')).toHaveAttribute('data-lab-drive-state', 'ready');
+        await expect(page.locator('html')).toHaveAttribute('data-lab-experiments-state', 'idle');
     });
 
     test('checked html pages avoid horizontal overflow at mobile widths', async ({ page }) => {
