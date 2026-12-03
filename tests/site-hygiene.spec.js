@@ -25,6 +25,46 @@ function siteUrl(relativePath) {
 }
 
 test.describe('site hygiene', () => {
+    test('public pages advertise readable Markdown with JavaScript disabled', async ({ browser, baseURL }) => {
+        const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
+        try {
+            const page = await context.newPage();
+            const pages = [
+                ['/', '/index.md'],
+                ['/cv.html', '/cv.md'],
+                ['/fly101.html', '/fly101.md'],
+                ['/photo.html', '/photo.md']
+            ];
+            const guide = await context.request.get('/llms.txt');
+            expect(guide.status()).toBe(200);
+            const guideText = await guide.text();
+            expect(guideText).toMatch(/^# Yuval Grimberg/);
+
+            for (const [htmlPath, markdownPath] of pages) {
+                const response = await page.goto(htmlPath);
+                expect(response.status()).toBe(200);
+                await expect(page.locator('main h1')).toBeVisible();
+                await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+                    'href', `https://grimgrimberg.github.io${htmlPath}`
+                );
+                await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveAttribute(
+                    'href', markdownPath
+                );
+                const markdown = await context.request.get(markdownPath);
+                expect(markdown.status()).toBe(200);
+                const text = await markdown.text();
+                expect(text).toMatch(/^# [^\r\n]+/);
+                expect(text).toContain(`https://grimgrimberg.github.io${htmlPath}`);
+                expect(guideText).toContain(`https://grimgrimberg.github.io${markdownPath}`);
+            }
+
+            await page.goto('/');
+            await expect(page.locator('h1, h2, h3, h4, h5, h6').first()).toHaveText(/Yuval\s+Grimberg/);
+        } finally {
+            await context.close();
+        }
+    });
+
     test('checked html pages avoid horizontal overflow at mobile widths', async ({ page }) => {
         const widths = [
             { width: 320, height: 568 },

@@ -2,27 +2,11 @@
 
 ## Purpose
 
-This repo is a root-static GitHub Pages site. The maintained user-facing flow lives in `index.html`, `photo.html`, and `cv.html`, plus `404.html` for missing routes.
+This is a static GitHub Pages site. The maintained content pages are `index.html`, `photo.html`, `cv.html`, and `fly101.html`. GitHub Pages uses `404.html` for missing routes.
 
 ## Quick Start
 
-1. Install dependencies:
-
-```bash
-npm install
-```
-
-2. Start a local static server:
-
-```bash
-npm run serve
-```
-
-3. Open the maintained pages:
-
-- [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
-- [http://127.0.0.1:8000/photo.html](http://127.0.0.1:8000/photo.html)
-- [http://127.0.0.1:8000/cv.html](http://127.0.0.1:8000/cv.html)
+Follow the [local development steps](../../README.md#local-development) in the repository README.
 
 ## Optional CSS Build
 
@@ -33,6 +17,8 @@ npm run build
 Use this when you change Tailwind classes, theme tokens, or shared site styles. The primary pages now load the generated local CSS directly.
 
 ## Testing
+
+[Install Playwright Chromium](../../README.md#commands) before running the browser checks.
 
 ```bash
 npm run lint
@@ -47,8 +33,7 @@ npm test
 
 ## Branching
 
-- Treat `dev` as the working/source branch convention.
-- Create review branches from `dev`.
+Create review branches from `dev`. GitHub Pages publishes the repository root from `dev`.
 
 ## Legacy Pages
 
