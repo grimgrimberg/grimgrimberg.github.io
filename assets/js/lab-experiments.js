@@ -159,7 +159,6 @@ function updateReadout() {
 }
 function configure(nextMode) {
     pause();mode=nextMode;
-    root.setAttribute('aria-labelledby', mode==='space'?'experiment-title':'perception-title');
     if(!initialized)return;
     disposeScene();scene=new THREE.Scene();scene.background=new THREE.Color(0x091013);
     camera=new THREE.OrthographicCamera(-10,10,10,-10,.1,100);

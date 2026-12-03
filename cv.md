@@ -1,3 +1,9 @@
+---
+title: "Yuval Grimberg | Public CV"
+description: "Yuval Grimberg’s engineering experience, technical skills, and education."
+canonical: "https://grimgrimberg.github.io/cv.html"
+---
+
 # Yuval Grimberg | Public CV
 
 Yuval develops Python software for autonomous systems and applied AI. His work spans planning and control algorithms, shared backends, computer vision experiments and diagnostic tools.
