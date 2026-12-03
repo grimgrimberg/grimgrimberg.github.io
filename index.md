@@ -1,5 +1,5 @@
 ---
-title: "Yuval Grimberg | Robotics, Autonomy & Applied AI"
+title: "Yuval Grimberg | Robotics & Autonomy Portfolio"
 description: "Robotics and autonomous systems portfolio covering path planning, control, computer vision, and applied AI."
 canonical: "https://grimgrimberg.github.io/"
 ---
