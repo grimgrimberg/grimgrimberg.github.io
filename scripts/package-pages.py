@@ -57,7 +57,13 @@ def stage_site(repository, output):
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, destination)
 
-    print(f"Staged {len(public_paths)} public files.")
+    # Some clients append .md to the full HTML URL to find its Markdown copy.
+    pages_with_markdown = ("cv.html", "fly101.html", "photo.html")
+    for page in pages_with_markdown:
+        markdown = Path(page).with_suffix(".md")
+        shutil.copyfile(output / markdown, output / f"{page}.md")
+
+    print(f"Staged {len(public_paths) + len(pages_with_markdown)} public files.")
 
 
 if __name__ == "__main__":
