@@ -113,6 +113,20 @@ test.describe('site hygiene', () => {
         }
     });
 
+    test('fallback mobile navigation preserves literal link labels', async ({ page, baseURL }) => {
+        const homepage = new URL('/', baseURL).href;
+        await page.route(homepage, async (route) => {
+            const response = await route.fetch();
+            const html = (await response.text())
+                .replace('class="nav-main-link">Work</a>', 'class="nav-main-link">Work &amp;lt; sample</a>')
+                .replace(/(<ul[^>]+id="mobile-nav-list"[^>]*>)[\s\S]*?(<\/ul>)/, '$1$2');
+            await route.fulfill({ response, body: html });
+        });
+
+        await page.goto(homepage);
+        await expect(page.locator('#mobile-nav-list a[href="#projects"]')).toHaveText('Work &lt; sample');
+    });
+
     test('maintained pages keep skip links connected to the main landmark', async ({ page }) => {
         await page.setViewportSize({ width: 390, height: 844 });
 
