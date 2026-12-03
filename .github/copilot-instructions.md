@@ -4,8 +4,8 @@
 
 - This repo is a root-static GitHub Pages site.
 - The maintained content pages are `index.html`, `photo.html`, `cv.html`, and `fly101.html`. `404.html` is served by GitHub Pages for missing routes and must use root-absolute asset paths.
-- Create feature branches from `dev`. GitHub Pages publishes the repository root from `dev`.
-- Do not assume Jekyll templates or GitHub Actions are part of the active runtime unless the repo is changed to make that true.
+- Create feature branches from `dev`. Site checks packages the public files with `scripts/package-pages.py` and deploys the checked artifact from `dev`.
+- The deployed artifact contains plain HTML, CSS, and JavaScript.
 
 ## Runtime Layout
 

@@ -33,7 +33,7 @@ npm test
 
 ## Branching
 
-Create review branches from `dev`. GitHub Pages publishes the repository root from `dev`.
+Create review branches from `dev`. Site checks deploys the public artifact from `dev` after the checks pass.
 
 ## Legacy Pages
 
