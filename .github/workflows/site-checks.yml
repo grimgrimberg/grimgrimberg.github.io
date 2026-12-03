@@ -4,25 +4,33 @@ on:
   push:
     branches: [dev]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   checks:
-    # Pinned: Playwright 1.59 cannot install browsers on ubuntu-latest (26.04).
+    # Playwright 1.59 needs the libraries on Ubuntu 24.04.
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      pages_workflow: ${{ steps.source.outputs.workflow }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
 
       # The Playwright web server runs scripts/serve.py.
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
 
@@ -40,3 +48,59 @@ jobs:
       - run: npm run test:models
 
       - run: npm test -- --reporter=line
+
+      - name: Stage and lint the public site
+        run: |
+          python scripts/package-pages.py "$RUNNER_TEMP/portfolio-pages"
+          cd "$RUNNER_TEMP/portfolio-pages"
+          node "$GITHUB_WORKSPACE/scripts/lint-site.mjs"
+
+      - name: Upload the public site
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ${{ runner.temp }}/portfolio-pages
+
+      - name: Check the configured Pages source and current dev revision
+        id: source
+        if: github.ref == 'refs/heads/dev'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          workflow=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.build_type == "workflow"')
+          tip=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/dev" --jq '.object.sha')
+          if [[ "$workflow" == true && "$tip" == "$GITHUB_SHA" ]]; then
+            echo "workflow=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy:
+    if: github.ref == 'refs/heads/dev' && needs.checks.outputs.pages_workflow == 'true'
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Confirm the checked revision is still current
+        id: tip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tip=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/dev" --jq '.object.sha')
+          if [[ "$tip" == "$GITHUB_SHA" ]]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Skipping an artifact for an older dev revision."
+          fi
+
+      - name: Deploy the checked Pages artifact
+        if: steps.tip.outputs.current == 'true'
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

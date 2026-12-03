@@ -49,6 +49,18 @@ for (const filePath of checkedHtmlPages) {
     const source = read(filePath);
     const normalized = normalize(source);
 
+    for (const match of source.matchAll(/\b(?:href|src)\s*=\s*["']([^"']+)["']/gi)) {
+        const resource = new URL(match[1], `https://grimgrimberg.github.io/${filePath}`);
+        if (resource.origin !== 'https://grimgrimberg.github.io' || !resource.pathname.startsWith('/assets/')) {
+            continue;
+        }
+
+        const assetPath = decodeURIComponent(resource.pathname.slice(1));
+        if (!existsSync(path.join(cwd, assetPath))) {
+            record(filePath, `referenced asset is missing: ${assetPath}`);
+        }
+    }
+
     requireMatch(filePath, normalized, /<meta[^>]+name=["']viewport["']/i, 'missing viewport meta tag');
 
     if (/href\s*=\s*["']#["']/i.test(normalized)) {
