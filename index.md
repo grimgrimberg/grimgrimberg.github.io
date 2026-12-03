@@ -1,3 +1,9 @@
+---
+title: "Yuval Grimberg | Robotics, Autonomy & Applied AI"
+description: "Robotics and autonomous systems portfolio covering path planning, control, computer vision, and applied AI."
+canonical: "https://grimgrimberg.github.io/"
+---
+
 # Yuval Grimberg
 
 Yuval Grimberg builds Python software for robotics and autonomous systems. His work includes path planning, control, telemetry and diagnostics, computer vision and applied AI. He has a B.Sc. in mechanical engineering from Ben-Gurion University of the Negev and completed the BGU AI Institute's AI Developers Program in 2025.
