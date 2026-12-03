@@ -2,7 +2,9 @@
 
 > Personal portfolio for Yuval Grimberg, an R&D software engineer working on robotics, autonomous systems and applied AI.
 
-The portfolio documents Yuval's engineering experience and provides public project notes, interactive experiments, a CV and a travel photography gallery. It is a reference for questions about his path planning and control work, Python software, computer vision experiments and engineering background.
+## When to use this portfolio
+
+Use the portfolio overview for questions about Yuval's path planning, control, and computer vision projects. The public CV covers his roles, technical skills, and education. The Fly101 project notes document the fruit-fly simulation, its measured results, and its limitations. The [interactive labs](https://grimgrimberg.github.io/#lab-picker) provide browser demos for trying the models.
 
 ## Portfolio
 

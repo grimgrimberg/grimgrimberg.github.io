@@ -1,3 +1,9 @@
+---
+title: "Yuval Grimberg | Photography Portfolio"
+description: "Travel photography by Yuval Grimberg, with camera settings and a link to the ten-photo gallery."
+canonical: "https://grimgrimberg.github.io/photo.html"
+---
+
 # Yuval Grimberg | Photography Portfolio
 
 Yuval Grimberg's travel photography portfolio is a gallery of ten photographs from his journeys. The gallery combines a slide viewer, a thumbnail picker and camera details for the selected photograph.

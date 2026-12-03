@@ -32,7 +32,7 @@ This repo is not React and is not driven by Jekyll templates in its current main
   - `assets/js/index-page.js`
   - `assets/js/photo-page.js`
 - The interactive labs live in:
-  - `assets/js/portfolio-labs.js`: lab switching, plus a lazy loader that imports the scenes when a lab nears the viewport or the page goes idle
+  - `assets/js/portfolio-labs.js`: lab switching and on-demand loading when the labs approach the viewport or a visitor opens one
   - `assets/js/path-playground.js` and `assets/js/lab-experiments.js`: the three.js scenes
   - `assets/js/lab-models.mjs`: the pure simulation models, tested by `npm run test:models`
   - `assets/js/fly-brain.js`: the connectome point cloud, shared by the `Connectome` lab and `fly101.html`
