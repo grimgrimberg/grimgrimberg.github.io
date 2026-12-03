@@ -29,7 +29,7 @@
     "@playwright/test": "^1.54.2",
     "@tailwindcss/cli": "^4.1.17",
     "autoprefixer": "^10.4.21",
-    "postcss": "^8.5.3",
+    "postcss": "^8.5.34",
     "tailwindcss": "^4.1.17"
   }
 }
