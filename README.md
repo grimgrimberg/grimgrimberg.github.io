@@ -20,8 +20,8 @@ This repo is not React and is not driven by Jekyll templates in its current main
 
 ## Branch Model
 
-- GitHub Pages publishes the repository root from `dev`.
-- Create feature branches from `dev`. Merging into `dev` can publish the changes to the live site.
+- GitHub Pages deploys the checked public artifact from `dev` through Site checks. The artifact contains the portfolio pages, Markdown versions, and runtime assets.
+- Create feature branches from `dev`. Open a pull request and pass Site checks before merging. A successful run on `dev` deploys the site.
 
 ## Runtime Shape
 
@@ -151,6 +151,10 @@ sitemap.xml
 
 ## Notes
 
-- `.nojekyll` is present so GitHub Pages serves the repo as plain static files.
+- `scripts/package-pages.py` stages the public files for GitHub Pages. Development scripts, repository docs, test fixtures, and original photographs with optimized copies stay out of the deployment.
 - Legacy pages are intentionally kept reachable, but they are not the main maintained user journey.
 - Product and design context lives under `docs/site/`. Older audit notes live under `docs/archive/`.
+
+## Code and content rights
+
+Copyright Yuval Grimberg. All rights reserved for the original site code, photography, and writing. Third-party material remains subject to its own licenses and notices.

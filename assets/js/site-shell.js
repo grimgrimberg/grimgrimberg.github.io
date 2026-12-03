@@ -77,7 +77,10 @@
             const link = document.createElement('a');
             link.href = href;
             link.className = 'mobile-nav-link block py-3 px-4 text-white hover:text-tech-cyan hover:bg-tech-cyan/10 rounded-lg transition-all duration-300 border-l-4 border-transparent hover:border-tech-cyan';
-            link.innerHTML = `<span class="ml-3">${label}</span>`;
+            const labelSpan = document.createElement('span');
+            labelSpan.className = 'ml-3';
+            labelSpan.textContent = label;
+            link.appendChild(labelSpan);
             item.appendChild(link);
             mobileNavList.appendChild(item);
         });
