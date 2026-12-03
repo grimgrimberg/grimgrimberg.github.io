@@ -14,14 +14,14 @@ Static personal site for [grimgrimberg.github.io](https://grimgrimberg.github.io
 - Legacy URLs kept as `noindex` redirects into homepage sections:
   - `about.html`, `projects.html`, `vision.html`, `thank-you.html`
 - Crawl and sharing files: `robots.txt`, `sitemap.xml`, `apple-touch-icon.png`, `assets/images/og-card.png`
+- `llms.txt` links to Markdown versions of the maintained content pages. Update a Markdown version when public facts on its HTML page change.
 
 This repo is not React and is not driven by Jekyll templates in its current maintained flow.
 
 ## Branch Model
 
-- `dev` is the working/source branch convention for this repo.
-- Feature work should branch from `dev`.
-- The GitHub Pages publish setting is a repository setting, so this repo does not assume a specific deploy branch unless that is verified in GitHub.
+- GitHub Pages publishes the repository root from `dev`.
+- Create feature branches from `dev`. Merging into `dev` can publish the changes to the live site.
 
 ## Runtime Shape
 
@@ -47,10 +47,12 @@ This repo is not React and is not driven by Jekyll templates in its current main
 
 ## Local Development
 
-1. Install dependencies:
+Use Node.js 22 and Python 3.12 to match the site checks workflow.
+
+1. Install the dependencies from the lockfile.
 
 ```bash
-npm install
+npm ci
 ```
 
 2. Start a local static server from the repo root:
@@ -64,8 +66,15 @@ npm run serve
 - [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
 - [http://127.0.0.1:8000/photo.html](http://127.0.0.1:8000/photo.html)
 - [http://127.0.0.1:8000/cv.html](http://127.0.0.1:8000/cv.html)
+- [http://127.0.0.1:8000/fly101.html](http://127.0.0.1:8000/fly101.html)
 
 ## Commands
+
+Install the Playwright Chromium browser before running the browser tests in `npm run lint` and `npm test`.
+
+```bash
+npx playwright install chromium
+```
 
 ```bash
 npm run lint
@@ -144,4 +153,4 @@ sitemap.xml
 
 - `.nojekyll` is present so GitHub Pages serves the repo as plain static files.
 - Legacy pages are intentionally kept reachable, but they are not the main maintained user journey.
-- Root markdown is intentionally sparse. Product/design context lives under `docs/site/`, while older audit notes live under `docs/archive/`.
+- Product and design context lives under `docs/site/`. Older audit notes live under `docs/archive/`.

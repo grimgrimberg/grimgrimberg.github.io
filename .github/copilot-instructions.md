@@ -3,9 +3,8 @@
 ## Reality Check
 
 - This repo is a root-static GitHub Pages site.
-- The maintained pages are `index.html`, `photo.html`, and `cv.html`. `404.html` is served by GitHub Pages for missing routes and must use root-absolute asset paths.
-- `dev` is the working/source branch convention.
-- Do not assume `main` is the source branch.
+- The maintained content pages are `index.html`, `photo.html`, `cv.html`, and `fly101.html`. `404.html` is served by GitHub Pages for missing routes and must use root-absolute asset paths.
+- Create feature branches from `dev`. GitHub Pages publishes the repository root from `dev`.
 - Do not assume Jekyll templates or GitHub Actions are part of the active runtime unless the repo is changed to make that true.
 
 ## Runtime Layout

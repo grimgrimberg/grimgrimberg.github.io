@@ -298,8 +298,11 @@ test.describe('maintained smoke suite', () => {
         await expect(page.locator('.clippy')).toBeVisible();
         await expect(page.locator('.clippy-balloon')).toContainText('I can guide');
 
-        await page.click('#command-palette-button');
+        const commandButton = page.locator('#command-palette-button');
+        await commandButton.focus();
+        await page.keyboard.press('Enter');
         await expect(page.locator('#command-palette')).toBeVisible();
+        await expect(page.locator('#command-input')).toBeFocused();
         const commandChecks = [
             { command: 'repos --featured', expected: ['BGR_PathPlanning_Control', 'orbital-rendezvous-lqi'] },
             { command: 'hire ai', expected: ['AI Tooling / Developer Tools'] },
@@ -315,8 +318,9 @@ test.describe('maintained smoke suite', () => {
             }
         }
 
-        await page.locator('#command-palette .command-close').click();
+        await page.keyboard.press('Escape');
         await expect(page.locator('#command-palette')).toBeHidden();
+        await expect(commandButton).toBeFocused();
 
         if (MOBILE_PROJECTS.has(testInfo.project.name)) {
             await page.locator('#contact').scrollIntoViewIfNeeded();

@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yuval Grimberg | Software, Algorithms & Applied AI</title>
+    <title>Yuval Grimberg | Robotics, Autonomy &amp; Applied AI</title>
     <meta name="description"
-        content="Yuval Grimberg - Python software development, algorithms, applied AI, computer vision and autonomous systems.">
+        content="Yuval Grimberg builds Python software for robotics and autonomous systems, including path planning, control, diagnostics, computer vision and applied AI.">
     <meta name="keywords"
         content="Autonomy Developer, Robotics, Simulation, Control Theory, AI Tooling, Python, MATLAB, Mechanical Engineer">
     <meta name="referrer" content="no-referrer">
@@ -14,21 +14,23 @@
         content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; media-src 'self' data:; connect-src 'self'; frame-src 'self' https://grimgrimberg.github.io; form-action 'self'; upgrade-insecure-requests">
     <meta name="theme-color" content="#05070a">
     <link rel="canonical" href="https://grimgrimberg.github.io/">
+    <link rel="alternate" type="text/markdown" href="/index.md">
+    <link rel="describedby" href="/llms.txt">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Yuval Grimberg">
     <meta property="og:locale" content="en_US">
-    <meta property="og:title" content="Yuval Grimberg | Software, Algorithms &amp; Applied AI">
-    <meta property="og:description" content="Python software, R&amp;D algorithms, applied AI, computer vision and autonomous systems.">
+    <meta property="og:title" content="Yuval Grimberg | Robotics, Autonomy &amp; Applied AI">
+    <meta property="og:description" content="Yuval Grimberg builds Python software for robotics and autonomous systems, including path planning, control, diagnostics, computer vision and applied AI.">
     <meta property="og:url" content="https://grimgrimberg.github.io/">
     <meta property="og:image" content="https://grimgrimberg.github.io/assets/images/og-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Yuval Grimberg: Python software for autonomous systems, computer vision and applied AI, next to a planned versus driven path plot.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Yuval Grimberg | Software, Algorithms &amp; Applied AI">
-    <meta name="twitter:description" content="Python software, R&amp;D algorithms, applied AI, computer vision and autonomous systems.">
+    <meta name="twitter:title" content="Yuval Grimberg | Robotics, Autonomy &amp; Applied AI">
+    <meta name="twitter:description" content="Yuval Grimberg builds Python software for robotics and autonomous systems, including path planning, control, diagnostics, computer vision and applied AI.">
     <meta name="twitter:image" content="https://grimgrimberg.github.io/assets/images/og-card.png">
     <script type="application/ld+json">
     {
@@ -38,7 +40,7 @@
         "url": "https://grimgrimberg.github.io/",
         "image": "https://grimgrimberg.github.io/assets/images/og-card.png",
         "jobTitle": "R&D Software Engineer",
-        "description": "Python software for autonomous systems, computer vision and applied AI.",
+        "description": "Yuval Grimberg builds Python software for robotics and autonomous systems, including path planning, control, diagnostics, computer vision and applied AI.",
         "email": "mailto:contact-removed@example.invalid",
         "address": {
             "@type": "PostalAddress",
@@ -64,7 +66,7 @@
     </script>
 
     <!-- The hero photo is a CSS background, so the preload scanner cannot find it on its own. -->
-    <link rel="preload" as="image" href="assets/images/optimized/DSC03631-HDR-2.jpg" fetchpriority="high">
+    <link rel="preload" as="image" type="image/webp" href="assets/images/optimized/DSC03631-HDR-2.webp" fetchpriority="high">
 
     <!-- Local generated Tailwind CSS -->
     <link rel="stylesheet" href="assets/css/output.css">
@@ -253,40 +255,6 @@
         </button>
     </div>
 
-    <div id="command-palette" class="command-palette hidden" role="dialog" aria-modal="true"
-        aria-labelledby="command-palette-title">
-        <div class="command-palette-backdrop" data-command-close></div>
-        <section class="command-shell" aria-label="Portfolio command terminal">
-            <header class="command-shell-header">
-                <div>
-                    <p class="command-kicker">portfolio terminal</p>
-                    <h2 id="command-palette-title">Ask the site what matters</h2>
-                </div>
-                <button type="button" class="command-close touch-target" data-command-close aria-label="Close command palette">
-                    ×
-                </button>
-            </header>
-            <div id="command-output" class="command-output" aria-live="polite"></div>
-            <form id="command-form" class="command-form">
-                <label for="command-input" class="sr-only">Portfolio command</label>
-                <span aria-hidden="true">&gt;</span>
-                <input id="command-input" name="command" type="text" autocomplete="off" spellcheck="false"
-                    placeholder="try help, repos, projects, contact, goose">
-                <button type="submit">Run</button>
-            </form>
-            <div class="command-suggestions" aria-label="Suggested commands">
-                <button type="button" data-command-run="hire robotics">hire robotics</button>
-                <button type="button" data-command-run="projects">projects</button>
-                <button type="button" data-command-run="repos --featured">repos --featured</button>
-                <button type="button" data-command-run="reviews">reviews</button>
-                <button type="button" data-command-run="roast yuval">roast</button>
-                <button type="button" data-command-run="cv">cv</button>
-                <button type="button" data-command-run="contact">contact</button>
-                <button type="button" data-command-run="goose">goose</button>
-                <button type="button" data-command-run="goose terror">goose terror</button>
-            </div>
-        </section>
-    </div>
     <!-- Floating Navigation -->
     <nav class="fixed top-0 w-full z-50 transition-all duration-300" id="navbar">
         <div class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8 relative">
@@ -359,7 +327,7 @@
     <!-- Hero Section -->
     <section id="hero"
         class="anchor-section min-h-[84svh] flex items-center relative overflow-hidden hero-photo-bg"
-        style="background-image: linear-gradient(90deg, rgba(8, 11, 17, 0.96) 0%, rgba(8, 11, 17, 0.82) 42%, rgba(8, 11, 17, 0.32) 100%), url('assets/images/optimized/DSC03631-HDR-2.jpg');">
+        style="background-image: linear-gradient(90deg, rgba(8, 11, 17, 0.96) 0%, rgba(8, 11, 17, 0.82) 42%, rgba(8, 11, 17, 0.32) 100%), url('assets/images/optimized/DSC03631-HDR-2.webp');">
         <div class="absolute inset-0 hero-signal-grid" aria-hidden="true"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full pt-24 md:pt-28 pb-16">
@@ -1368,6 +1336,41 @@
     </section>
 
     </main>
+
+    <div id="command-palette" class="command-palette hidden" role="dialog" aria-modal="true"
+        aria-labelledby="command-palette-title">
+        <div class="command-palette-backdrop" data-command-close></div>
+        <section class="command-shell" aria-label="Portfolio command terminal">
+            <header class="command-shell-header">
+                <div>
+                    <p class="command-kicker">portfolio terminal</p>
+                    <h2 id="command-palette-title">Ask the site what matters</h2>
+                </div>
+                <button type="button" class="command-close touch-target" data-command-close aria-label="Close command palette">
+                    ×
+                </button>
+            </header>
+            <div id="command-output" class="command-output" aria-live="polite"></div>
+            <form id="command-form" class="command-form">
+                <label for="command-input" class="sr-only">Portfolio command</label>
+                <span aria-hidden="true">&gt;</span>
+                <input id="command-input" name="command" type="text" autocomplete="off" spellcheck="false"
+                    placeholder="try help, repos, projects, contact, goose">
+                <button type="submit">Run</button>
+            </form>
+            <div class="command-suggestions" aria-label="Suggested commands">
+                <button type="button" data-command-run="hire robotics">hire robotics</button>
+                <button type="button" data-command-run="projects">projects</button>
+                <button type="button" data-command-run="repos --featured">repos --featured</button>
+                <button type="button" data-command-run="reviews">reviews</button>
+                <button type="button" data-command-run="roast yuval">roast</button>
+                <button type="button" data-command-run="cv">cv</button>
+                <button type="button" data-command-run="contact">contact</button>
+                <button type="button" data-command-run="goose">goose</button>
+                <button type="button" data-command-run="goose terror">goose terror</button>
+            </div>
+        </section>
+    </div>
 
     <!-- Footer -->
     <footer class="bg-tech-dark border-t border-gray-800 py-12">
