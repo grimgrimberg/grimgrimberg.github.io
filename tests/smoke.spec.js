@@ -352,7 +352,7 @@ test.describe('maintained smoke suite', () => {
         const copyButton = page.locator('#copy-message-draft');
         await copyButton.click();
         await expect(copyButton).toHaveText(/Copied!/);
-        await expect.poll(() => page.evaluate(() => window.__copiedText)).toContain(fields.name);
+        await expect.poll(() => page.evaluate(() => window.__copiedText)).toContain(fields.message);
 
         expect(pageErrors).toEqual([]);
     });
