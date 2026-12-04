@@ -12,7 +12,6 @@ PUBLIC_ROOT_FILES = (
     "about.html",
     "apple-touch-icon.png",
     "cv.html",
-    "cv.md",
     "favicon.svg",
     "fly101.html",
     "fly101.md",
@@ -58,7 +57,7 @@ def stage_site(repository, output):
         shutil.copyfile(source, destination)
 
     # Some clients append .md to the full HTML URL to find its Markdown copy.
-    pages_with_markdown = ("cv.html", "fly101.html", "photo.html")
+    pages_with_markdown = ("fly101.html", "photo.html")
     for page in pages_with_markdown:
         markdown = Path(page).with_suffix(".md")
         shutil.copyfile(output / markdown, output / f"{page}.md")

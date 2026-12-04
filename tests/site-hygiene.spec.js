@@ -31,7 +31,6 @@ test.describe('site hygiene', () => {
             const page = await context.newPage();
             const pages = [
                 ['/', '/index.md'],
-                ['/cv.html', '/cv.md'],
                 ['/fly101.html', '/fly101.md'],
                 ['/photo.html', '/photo.md']
             ];
@@ -63,6 +62,19 @@ test.describe('site hygiene', () => {
 
             await page.goto('/');
             await expect(page.locator('h1, h2, h3, h4, h5, h6').first()).toHaveText(/Yuval\s+Grimberg/);
+            await expect(page.locator('meta[name="robots"][content*="noindex" i]')).toHaveCount(0);
+
+            const cv = await page.goto('/cv.html');
+            expect(cv.status()).toBe(200);
+            await expect(page.locator('main h1')).toBeVisible();
+            await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+            await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveCount(0);
+            expect(guideText).toContain('https://grimgrimberg.github.io/cv.html');
+            const sitemap = await context.request.get('/sitemap.xml');
+            expect(sitemap.ok()).toBeTruthy();
+            const sitemapText = await sitemap.text();
+            expect(sitemapText).toContain('<loc>https://grimgrimberg.github.io/</loc>');
+            expect(sitemapText).not.toContain('/cv.html');
         } finally {
             await context.close();
         }
@@ -192,10 +204,12 @@ test.describe('site hygiene', () => {
         await expect(page.locator('script[src^="https://"]')).toHaveCount(0);
         await expect(page.locator('[onclick], [onload], [onerror], [onmouseover]')).toHaveCount(0);
         await expect(page.locator('a[href^="tel:"], a[href*="wa.me"], a[href*="whatsapp"], a[href*="calendar"]')).toHaveCount(0);
-        const publicPdf = page.locator('a[href$=".pdf"], a[href*=".pdf?"]');
-        await expect(publicPdf).toHaveCount(1);
-        await expect(publicPdf).toHaveAttribute('href', 'assets/cv/yuval-grimberg-master-cv-september-2026.pdf');
-        await expect(publicPdf).toHaveAttribute('download', '');
+        await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+        const cvDownload = page.locator('#contact a[download]');
+        await expect(cvDownload).toHaveAttribute('href', 'assets/cv/yuval-grimberg-cv.zip');
+        const archive = await page.request.get('/assets/cv/yuval-grimberg-cv.zip');
+        expect(archive.ok()).toBeTruthy();
+        expect((await archive.body()).subarray(0, 4)).toEqual(Buffer.from('504b0304', 'hex'));
 
         const csp = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');
         expect(csp).toContain("script-src 'self'");

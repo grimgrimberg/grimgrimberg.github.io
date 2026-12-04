@@ -44,7 +44,6 @@
         "image": "https://grimgrimberg.github.io/assets/images/og-card.png",
         "jobTitle": "R&D Software Engineer",
         "description": "Yuval Grimberg builds Python software for robotics and autonomous systems, including path planning, control, diagnostics, computer vision and applied AI.",
-        "email": "mailto:yuval.grimberg@gmail.com",
         "address": {
             "@type": "PostalAddress",
             "addressCountry": "IL"
@@ -1308,19 +1307,19 @@
                     <p class="contact-location">Based in Israel · Open to remote work or relocation</p>
                 </div>
                 <div class="contact-reach">
-                    <a class="contact-email-link" href="mailto:yuval.grimberg@gmail.com">yuval.grimberg@gmail.com <span aria-hidden="true">↗</span></a>
-                    <button type="button" id="copy-email-address" class="contact-copy-button">Copy email address</button>
-                    <p id="copy-email-status" class="contact-copy-status" aria-live="polite"></p>
+                    <a class="contact-email-link" href="https://www.linkedin.com/in/yuval-grimberg-ai-robotics/" target="_blank" rel="noopener noreferrer">Message me on LinkedIn <span aria-hidden="true">↗</span></a>
+                    <button type="button" id="copy-profile-link" class="contact-copy-button">Copy LinkedIn link</button>
+                    <p id="copy-profile-status" class="contact-copy-status" aria-live="polite"></p>
                     <nav class="contact-links" aria-label="Find Yuval elsewhere">
                         <a href="cv.html">Public CV ↗</a>
-                        <a href="assets/cv/yuval-grimberg-master-cv-september-2026.pdf" download>Master CV · PDF, 2 pages ↓</a>
+                        <a href="assets/cv/yuval-grimberg-cv.zip" download>CV download · ZIP ↓</a>
                         <a href="https://github.com/grimgrimberg" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                        <a href="https://www.linkedin.com/in/yuval-grimberg-ai-robotics/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                        <a href="#projects">Projects ↗</a>
                     </nav>
                     <details class="contact-composer">
-                        <summary>Prefer a little structure? Build an email draft</summary>
+                        <summary>Prefer a little structure? Draft a LinkedIn message</summary>
                         <form class="contact-draft-card" id="simple-contact-form" novalidate>
-                    <p class="composer-intro">Write a few details here, then open the draft in your email app. Nothing is sent until you send it.</p>
+                    <p class="composer-intro">Write your message here, then copy it into LinkedIn.</p>
 
                     <div class="contact-field-grid">
                         <div>
@@ -1329,9 +1328,9 @@
                                 placeholder="Your Name">
                         </div>
                         <div>
-                            <label for="contact-email">Email *</label>
-                            <input type="email" name="email" id="contact-email" required autocomplete="email"
-                                placeholder="your.email@company.com">
+                            <label for="contact-organization">Organization (optional)</label>
+                            <input type="text" name="organization" id="contact-organization" autocomplete="organization"
+                                placeholder="Your organization">
                         </div>
                     </div>
                     <div>
@@ -1351,12 +1350,12 @@
                             placeholder="Tell me what you are building, hiring for, or trying to untangle..."></textarea>
                     </div>
 
-                    <button type="button" id="open-email-client-btn" class="contact-primary-button touch-target">
-                        <span>Open Email Draft</span>
+                    <button type="button" id="prepare-contact-draft" class="contact-primary-button touch-target">
+                        <span>Preview Message</span>
                         <span aria-hidden="true">✉</span>
                     </button>
                     <p class="contact-zero-backend-note">
-                        You can also copy the email address above and write directly.
+                        You can also open my LinkedIn profile above to write directly.
                     </p>
                     <div id="contact-status" class="contact-form-status" aria-live="polite"></div>
                 </form>
@@ -1423,7 +1422,7 @@
                             class="footer-social-link touch-target text-gray-400 hover:text-tech-purple transition-colors">
                             <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
                         </a>
-                        <a href="mailto:yuval.grimberg@gmail.com" aria-label="Send email to Yuval Grimberg"
+                        <a href="#contact" aria-label="Open contact section"
                             class="footer-social-link touch-target text-gray-400 hover:text-tech-green transition-colors">
                             <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>
                         </a>
@@ -1471,6 +1470,6 @@
     <script src="assets/js/state-machine.js?v=20261108" defer></script>
     <script src="assets/js/site-shell.js?v=20261203" defer></script>
     <script type="module" src="assets/js/portfolio-labs.js?v=20261203"></script>
-    <script src="assets/js/index-page.js?v=20261108" defer></script>
+    <script src="assets/js/index-page.js?v=20261204" defer></script>
 </body>
 </html>
