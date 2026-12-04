@@ -46,7 +46,7 @@ Prefer these over inferring state from classes, `hidden`, opacity or text.
 | `clippy` | index | idle, loading, ready, failed (the animated agent's scripts and sprites) | `index-page.js` |
 | `helper` | index | hidden, text, agent (which helper is on screen) | `index-page.js` |
 | `contact` | index | editing, drafted ("Build another draft" returns to editing and keeps what was typed) | `index-page.js` |
-| `email-copy` | index | idle, copying, copied, failed | `index-page.js` |
+| `profile-copy` | index | idle, copying, copied, failed | `index-page.js` |
 | `hire` | index | robotics, autonomy, simulation, ai | `index-page.js` |
 | `lab` | index | drive, space, perception, reconstruction, brain | `portfolio-labs.js` |
 | `reconstruction` | index | closed, open (the cross-origin viewer iframe is requested and holding WebGL) | `portfolio-labs.js` |

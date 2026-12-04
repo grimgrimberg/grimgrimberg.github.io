@@ -14,7 +14,7 @@ Static personal site for [grimgrimberg.github.io](https://grimgrimberg.github.io
 - Legacy URLs kept as `noindex` redirects into homepage sections:
   - `about.html`, `projects.html`, `vision.html`, `thank-you.html`
 - Crawl and sharing files: `robots.txt`, `sitemap.xml`, `apple-touch-icon.png`, `assets/images/og-card.png`
-- `llms.txt` links to Markdown versions of the maintained content pages. Update a Markdown version when public facts on its HTML page change.
+- `llms.txt` links to Markdown versions of the indexable pages and to the HTML CV. The CV stays accessible by link with a `noindex` directive. Its PDF is distributed in a ZIP archive.
 
 This repo is not React and is not driven by Jekyll templates in its current maintained flow.
 

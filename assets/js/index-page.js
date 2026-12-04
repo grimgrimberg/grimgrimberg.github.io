@@ -3,8 +3,7 @@
 
     const RETRO_STORAGE_KEY = 'retroSourceOpenCount';
     const COPY_RESET_DELAY_MS = 1600;
-    const MAILTO_DELAY_MS = 100;
-    const EMAIL_ADDRESS = 'contact-removed@example.invalid';
+    const LINKEDIN_PROFILE_URL = 'https://www.linkedin.com/in/yuval-grimberg-ai-robotics/';
     const REPO_SNAPSHOT_URL = './assets/data/github-repos.json';
     const CLIPPY_AGENT_BASE_PATH = './assets/vendor/clippyjs/agents/';
     const CLIPPY_SCRIPTS = ['./assets/vendor/clippyjs/jquery-3.7.1.min.js', './assets/vendor/clippyjs/clippy.min.js'];
@@ -69,7 +68,7 @@
         "You're either very dedicated or very bored. Either way, hired!",
         "Ok seriously, you'd fit right into our QA testing team.",
         'At this point you are just stress-testing my button. Respect.',
-        'You know what? Let us talk. Email me.',
+        'You know what? Let us talk on LinkedIn.',
         'This is getting weird but I admire your commitment.',
         'Are you trying to find the meaning of life? It is 42, by the way.',
         'Congrats. You found the persistence level of a true engineer.'
@@ -221,7 +220,7 @@
         initial: 'editing',
         states: { editing: { draft: 'drafted' }, drafted: { edit: 'editing' } }
     });
-    const emailCopyMachine = define('email-copy', {
+    const profileCopyMachine = define('profile-copy', {
         initial: 'idle',
         states: {
             idle: { copy: 'copying' },
@@ -293,12 +292,13 @@
         });
     }
 
-    function buildEmailPreviewText(formData) {
+    function buildMessagePreviewText(formData) {
+        const organization = formData.organization ? [`Organization: ${formData.organization}`] : [];
         return [
             'Hi Yuval,',
             '',
             `Name: ${formData.name}`,
-            `Email: ${formData.email}`,
+            ...organization,
             `Subject: ${formData.subject || 'N/A'}`,
             '',
             'Message:',
@@ -310,11 +310,6 @@
             'Best regards,',
             formData.name
         ].join('\n');
-    }
-
-    function buildMailtoLink(formData, previewText) {
-        const emailSubject = `Portfolio Contact: ${formData.subject || 'General Inquiry'}`;
-        return `mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(previewText)}`;
     }
 
     function fallbackCopyText(text) {
@@ -355,8 +350,8 @@
     }
 
     function bindCopyButton() {
-        const copyButton = document.getElementById('copy-email-content');
-        const preview = document.getElementById('email-preview');
+        const copyButton = document.getElementById('copy-message-draft');
+        const preview = document.getElementById('message-preview');
         if (!copyButton || !preview) {
             return;
         }
@@ -379,32 +374,32 @@
         });
     }
 
-    let emailCopyTimer = null;
-    async function copyEmailAddress(button) {
-        if (!emailCopyMachine.send('copy')) {
+    let profileCopyTimer = null;
+    async function copyProfileLink(button) {
+        if (!profileCopyMachine.send('copy')) {
             return false;
         }
-        button.dataset.baseLabel ??= button.innerHTML;
-        window.clearTimeout(emailCopyTimer);
+        button.dataset.baseLabel ??= button.textContent;
+        window.clearTimeout(profileCopyTimer);
 
-        const copied = await copyTextToClipboard(EMAIL_ADDRESS);
-        emailCopyMachine.send(copied ? 'succeed' : 'fail');
-        const status = document.getElementById('copy-email-status');
+        const copied = await copyTextToClipboard(LINKEDIN_PROFILE_URL);
+        profileCopyMachine.send(copied ? 'succeed' : 'fail');
+        const status = document.getElementById('copy-profile-status');
         if (status) {
-            status.textContent = copied ? 'Email copied. Now go make something happen.' : `Copy failed. Email: ${EMAIL_ADDRESS}`;
+            status.textContent = copied ? 'LinkedIn link copied.' : 'Copy failed. Use the LinkedIn link above.';
         }
 
-        button.innerHTML = copied ? '<span>Copied Email</span>' : `<span>${EMAIL_ADDRESS}</span>`;
-        emailCopyTimer = window.setTimeout(() => {
-            emailCopyMachine.send('reset');
-            button.innerHTML = button.dataset.baseLabel;
+        button.textContent = copied ? 'LinkedIn link copied' : button.dataset.baseLabel;
+        profileCopyTimer = window.setTimeout(() => {
+            profileCopyMachine.send('reset');
+            button.textContent = button.dataset.baseLabel;
         }, COPY_RESET_DELAY_MS);
 
         return copied;
     }
 
     let parkedContactForm = null;
-    function renderContactSuccess(mailtoLink, previewText) {
+    function renderContactDraft(previewText) {
         const formContainer = document.getElementById('simple-contact-form');
         if (!formContainer || !contactMachine.send('draft')) {
             return;
@@ -416,37 +411,28 @@
         const successContainer = document.createElement('div');
         successContainer.className = 'text-center py-8';
         successContainer.id = 'contact-success';
-        successContainer.dataset.contactSent = 'true';
         successContainer.innerHTML = `
             <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-tech-green to-tech-cyan rounded-full flex items-center justify-center">
                     <span class="text-2xl text-white" aria-hidden="true">✓</span>
             </div>
-            <h4 class="text-2xl font-bold text-tech-cyan mb-3">Email Draft Ready</h4>
-            <p class="text-gray-300 mb-4">If your mail app did not open, use the link below or copy the draft. No backend, no pretend inbox, no nonsense.</p>
+            <h4 class="text-2xl font-bold text-tech-cyan mb-3">Message Draft Ready</h4>
+            <p class="text-gray-300 mb-4">Copy your draft, then open my LinkedIn profile to send it.</p>
             <div class="space-y-4 max-w-xl mx-auto">
-                <a id="retry-mailto" class="inline-flex items-center space-x-2 bg-gradient-to-r from-tech-purple to-tech-cyan hover:from-tech-cyan hover:to-tech-purple text-tech-dark font-semibold py-3 px-6 rounded-lg transition-all duration-300">
-                    <span aria-hidden="true">✉</span><span>Try Opening Email Again</span>
+                <a href="${LINKEDIN_PROFILE_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-2 bg-gradient-to-r from-tech-purple to-tech-cyan hover:from-tech-cyan hover:to-tech-purple text-tech-dark font-semibold py-3 px-6 rounded-lg transition-all duration-300">
+                    <span aria-hidden="true">↗</span><span>Open LinkedIn</span>
                 </a>
-                <div class="text-left bg-gray-800/60 border border-gray-700 rounded-lg p-4 overflow-y-auto max-h-56 text-sm font-mono whitespace-pre-wrap break-words" id="email-preview" aria-label="Email preview" tabindex="0"></div>
-                <button type="button" id="copy-email-content" class="w-full bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg transition-colors">Copy Message to Clipboard</button>
+                <div class="text-left bg-gray-800/60 border border-gray-700 rounded-lg p-4 overflow-y-auto max-h-56 text-sm font-mono whitespace-pre-wrap break-words" id="message-preview" aria-label="Message preview" tabindex="0"></div>
+                <button type="button" id="copy-message-draft" class="w-full bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg transition-colors">Copy Message to Clipboard</button>
                 <button type="button" id="contact-edit-draft" class="text-tech-cyan hover:text-tech-purple text-sm inline-block underline underline-offset-4">Build another draft</button>
             </div>
             <div id="contact-status" class="sr-only" aria-live="polite"></div>
         `;
 
-        const retryLink = successContainer.querySelector('#retry-mailto');
-        const preview = successContainer.querySelector('#email-preview');
-
-        if (retryLink) {
-            retryLink.href = mailtoLink;
-        }
-
-        if (preview) {
-            preview.textContent = previewText;
-        }
-
+        const preview = successContainer.querySelector('#message-preview');
+        preview.textContent = previewText;
         formContainer.appendChild(successContainer);
-        updateContactStatus('Email client ready. Use the copy button if your mail app did not open.');
+        preview.focus({preventScroll: true});
+        updateContactStatus('Draft ready. Copy your message and send it on LinkedIn.');
         bindCopyButton();
         successContainer.querySelector('#contact-edit-draft')?.addEventListener('click', () => {
             if (!contactMachine.send('edit')) {
@@ -459,19 +445,19 @@
         });
     }
 
-    function openEmailClient() {
+    function prepareContactDraft() {
         const nameEl = document.getElementById('contact-name');
-        const emailEl = document.getElementById('contact-email');
+        const organizationEl = document.getElementById('contact-organization');
         const subjectEl = document.getElementById('contact-subject');
         const messageEl = document.getElementById('contact-message');
 
-        if (!nameEl || !emailEl || !subjectEl || !messageEl) {
+        if (!nameEl || !organizationEl || !subjectEl || !messageEl) {
             return;
         }
 
         const formData = {
             name: nameEl.value.trim(),
-            email: emailEl.value.trim(),
+            organization: organizationEl.value.trim(),
             subject: subjectEl.value.trim(),
             message: messageEl.value.trim()
         };
@@ -480,37 +466,18 @@
         if (!formData.name) {
             invalidFields.push(nameEl);
         }
-        if (!formData.email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(formData.email)) {
-            invalidFields.push(emailEl);
-        }
         if (!formData.message) {
             invalidFields.push(messageEl);
         }
 
         if (invalidFields.length > 0) {
             flashInvalidFields(invalidFields);
-            updateContactStatus('Please provide a valid name, email, and message.');
-            window.alert('Please provide a valid Name, Email and Message.');
+            updateContactStatus('Please provide your name and a message.');
+            invalidFields[0].focus();
             return;
         }
 
-        const previewText = buildEmailPreviewText(formData);
-        const mailtoLink = buildMailtoLink(formData, previewText);
-
-        renderContactSuccess(mailtoLink, previewText);
-
-        window.setTimeout(() => {
-            try {
-                if (typeof window.__portfolioMailtoHandler === 'function') {
-                    window.__portfolioMailtoHandler(mailtoLink);
-                    return;
-                }
-
-                window.location.assign(mailtoLink);
-            } catch (error) {
-                console.info('Mailto navigation failed in this environment.');
-            }
-        }, MAILTO_DELAY_MS);
+        renderContactDraft(buildMessagePreviewText(formData));
     }
 
     function initProjectCardObserver() {
@@ -1533,7 +1500,7 @@ score repos       show category logic without public numbers
 reviews           epic fictional reviews
 roast yuval       opt-in roast mode
 skills            jump to skills
-contact / hire    email, LinkedIn, GitHub, public CV
+contact / hire    LinkedIn, GitHub, public CV
 cv                read public CV / download Master PDF
 goose             controlled wisdom, explicit click only
 goose terror      release the desktop goose-ish nuisance
@@ -1593,12 +1560,11 @@ Try \`hire autonomy\`, \`hire simulation\`, or \`hire ai\` for a narrower fit.`;
         if (verb === 'contact' || verb === 'hire') {
             scrollToSection('contact');
             return `<strong>Contact</strong>
-Email: <a href="mailto:${EMAIL_ADDRESS}">${EMAIL_ADDRESS}</a>
 LinkedIn: <a href="https://www.linkedin.com/in/yuval-grimberg-ai-robotics/" target="_blank" rel="noopener noreferrer">LinkedIn profile</a>
 GitHub: <a href="https://github.com/grimgrimberg" target="_blank" rel="noopener noreferrer">github.com/grimgrimberg</a>
-CV: <a href="cv.html">Read the public CV</a>. Ask by email for any further details.
+CV: <a href="cv.html">Read the public CV</a>. Message me on LinkedIn for any further details.
 
-The form below builds an email draft. If your mail app refuses to cooperate, copy buttons are waiting like adults.`;
+You can draft a message below and copy it into LinkedIn.`;
         }
 
         if (verb === 'cv' || verb === 'resume') {
@@ -1841,15 +1807,15 @@ The flex is not perfection. The flex is range, follow-through, and enough taste 
         const guideButton = document.getElementById('clippy-guide-button');
         const gooseButton = document.getElementById('goose-mini-button');
         const clippyCloseButton = document.getElementById('clippy-close-button');
-        const emailButton = document.getElementById('open-email-client-btn');
+        const draftButton = document.getElementById('prepare-contact-draft');
         const gameRequestButton = document.querySelector('[data-game-request]');
-        const copyButtons = [document.getElementById('copy-email-address')];
+        const copyProfileButton = document.getElementById('copy-profile-link');
 
         clippyCloseButton?.addEventListener('click', () => hideClippy(true));
-        emailButton?.addEventListener('click', openEmailClient);
+        draftButton?.addEventListener('click', prepareContactDraft);
         document.getElementById('simple-contact-form')?.addEventListener('submit', (event) => {
             event.preventDefault();
-            openEmailClient();
+            prepareContactDraft();
         });
         gameRequestButton?.addEventListener('click', showRetroGameRequest);
 
@@ -1869,9 +1835,7 @@ The flex is not perfection. The flex is range, follow-through, and enough taste 
             showClippy(`Goose says: ${quote}`, 16000);
         });
 
-        copyButtons.forEach((button) => {
-            button?.addEventListener('click', () => copyEmailAddress(button));
-        });
+        copyProfileButton?.addEventListener('click', () => copyProfileLink(copyProfileButton));
 
         scheduleClippyIntro();
     }
@@ -2010,10 +1974,10 @@ The flex is not perfection. The flex is range, follow-through, and enough taste 
 
         appendModalButton(
             actions,
-            'Send Request',
+            'Message on LinkedIn',
             'block w-full bg-gradient-to-r from-tech-purple to-tech-pink text-tech-dark font-bold py-3 px-6 rounded-lg text-center',
             null,
-            'mailto:contact-removed@example.invalid?subject=Retro Classics Nomination&body=Hi Yuval! I would nominate this retro game for the classics shelf:%0D%0A%0D%0ATitle:%0D%0ASource page:%0D%0AWhy it belongs:'
+            LINKEDIN_PROFILE_URL
         );
 
         appendModalButton(
@@ -2108,7 +2072,6 @@ The flex is not perfection. The flex is range, follow-through, and enough taste 
         updateSourceOpenCounter();
     }
 
-    window.openEmailClient = openEmailClient;
     window.openGameSource = openGameSource;
     window.showRetroGameRequest = showRetroGameRequest;
     window.showClippy = showClippy;
