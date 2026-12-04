@@ -415,7 +415,7 @@
             <div class="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-tech-green to-tech-cyan rounded-full flex items-center justify-center">
                     <span class="text-2xl text-white" aria-hidden="true">✓</span>
             </div>
-            <h4 class="text-2xl font-bold text-tech-cyan mb-3">Message Draft Ready</h4>
+            <h4 id="contact-draft-heading" tabindex="-1" class="text-2xl font-bold text-tech-cyan mb-3">Message Draft Ready</h4>
             <p class="text-gray-300 mb-4">Copy your draft, then open my LinkedIn profile to send it.</p>
             <div class="space-y-4 max-w-xl mx-auto">
                 <a href="${LINKEDIN_PROFILE_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-2 bg-gradient-to-r from-tech-purple to-tech-cyan hover:from-tech-cyan hover:to-tech-purple text-tech-dark font-semibold py-3 px-6 rounded-lg transition-all duration-300">
@@ -431,7 +431,7 @@
         const preview = successContainer.querySelector('#message-preview');
         preview.textContent = previewText;
         formContainer.appendChild(successContainer);
-        preview.focus({preventScroll: true});
+        successContainer.querySelector('#contact-draft-heading').focus();
         updateContactStatus('Draft ready. Copy your message and send it on LinkedIn.');
         bindCopyButton();
         successContainer.querySelector('#contact-edit-draft')?.addEventListener('click', () => {
@@ -1929,8 +1929,7 @@ The flex is not perfection. The flex is range, follow-through, and enough taste 
             link.href = href;
             link.className = className;
             link.textContent = label;
-            container.appendChild(link);
-            return;
+            return container.appendChild(link);
         }
 
         const button = document.createElement('button');
@@ -1938,7 +1937,7 @@ The flex is not perfection. The flex is range, follow-through, and enough taste 
         button.className = className;
         button.textContent = label;
         button.addEventListener('click', onClick);
-        container.appendChild(button);
+        return container.appendChild(button);
     }
 
     function showGameDownloadModal(gameName) {
@@ -1972,13 +1971,15 @@ The flex is not perfection. The flex is range, follow-through, and enough taste 
         );
         const actions = modal.querySelector('[data-modal-actions]');
 
-        appendModalButton(
+        const contactLink = appendModalButton(
             actions,
             'Message on LinkedIn',
             'block w-full bg-gradient-to-r from-tech-purple to-tech-pink text-tech-dark font-bold py-3 px-6 rounded-lg text-center',
             null,
             LINKEDIN_PROFILE_URL
         );
+        contactLink.target = '_blank';
+        contactLink.rel = 'noopener noreferrer';
 
         appendModalButton(
             actions,

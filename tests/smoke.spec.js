@@ -342,6 +342,9 @@ test.describe('maintained smoke suite', () => {
         const fields = await fillContactForm(page);
         const success = page.locator('#contact-success');
         await expect(success).toBeVisible();
+        const draftHeading = success.getByRole('heading', { name: 'Message Draft Ready' });
+        await expect(draftHeading).toBeFocused();
+        await expect(draftHeading).toBeInViewport();
         await expect(page.locator('#message-preview')).toContainText(fields.name);
         await expect(page.locator('#message-preview')).toContainText(fields.organization);
         await expect(success.getByRole('link', { name: 'Open LinkedIn' })).toHaveAttribute('href', LINKEDIN_PROFILE_URL);
@@ -388,7 +391,9 @@ test.describe('maintained smoke suite', () => {
 
         await page.getByRole('button', { name: 'Request Game' }).click();
         const nomination = page.getByRole('dialog', { name: 'Suggest a Retro Entry' });
-        await expect(nomination.getByRole('link', { name: 'Message on LinkedIn' })).toHaveAttribute('href', LINKEDIN_PROFILE_URL);
+        const nominationLink = nomination.getByRole('link', { name: 'Message on LinkedIn' });
+        await expect(nominationLink).toHaveAttribute('href', LINKEDIN_PROFILE_URL);
+        await expect(nominationLink).toHaveAttribute('target', '_blank');
         await nomination.getByRole('button', { name: 'Maybe Later' }).click();
 
         const gooseTerrorButton = page.locator('#goose-terror-button');
