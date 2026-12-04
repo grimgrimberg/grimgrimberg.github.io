@@ -37,16 +37,14 @@ banish affordance.
 
 ### Public CV
 
-The public HTML CV at `cv.html` is directly accessible without a human check.
-Contact and the CV page link to the user-approved, two-page Master PDF download.
-That exact supplied PDF includes an approved phone number; the HTML CV does not
-display it. Neither document is access-controlled.
+The HTML CV at `cv.html` is directly accessible and uses `noindex` to stay out
+of search results. Contact and the CV page link to a ZIP containing the two-page
+PDF. Both CV versions direct readers to LinkedIn for contact.
 
 ### Contact Command Center
 
-The contact section should make email impossible to miss without exposing extra
-private channels. Use direct actions first, then a transparent mailto draft
-helper. No fake backend behavior.
+Put the LinkedIn profile link first. The optional message draft stays in the
+browser and can be copied into LinkedIn.
 
 ### Visual Thesis
 

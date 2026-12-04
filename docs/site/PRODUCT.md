@@ -31,9 +31,7 @@ they support the portfolio rather than hijacking it.
 
 ## Privacy Guardrails
 
-Keep the public surface to the real email, LinkedIn, GitHub, CV access, and
-copy/mailto fallbacks. The email must stay visible and usable; privacy is about
-not exposing extra personal channels. No phone, WhatsApp, or calendar links on
-the HTML page. The user-approved Master PDF download includes a phone number
-and is publicly accessible; preserve the supplied document unless a replacement
-is explicitly approved.
+Use LinkedIn for public contact. Keep personal email and phone details out of
+the published pages, scripts, and CV download. Contact drafts stay in the browser
+until the visitor copies them. Keep the homepage indexable and the HTML CV
+accessible by link with `noindex`.

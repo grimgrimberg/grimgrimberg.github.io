@@ -1501,7 +1501,7 @@ reviews           epic fictional reviews
 roast yuval       opt-in roast mode
 skills            jump to skills
 contact / hire    LinkedIn, GitHub, public CV
-cv                read public CV / download Master PDF
+cv                read public CV / find the PDF download
 goose             controlled wisdom, explicit click only
 goose terror      release the desktop goose-ish nuisance
 goose stop        banish the goose
