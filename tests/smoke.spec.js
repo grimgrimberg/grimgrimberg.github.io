@@ -1,6 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 const DESKTOP_PROJECT = 'Desktop Chrome';
+const LINKEDIN_PROFILE_URL = 'https://www.linkedin.com/in/yuval-grimberg-ai-robotics/';
 const MOBILE_PROJECTS = new Set(['iPhone 12', 'Mobile Narrow 320']);
 const MAINTAINED_PAGE_PATHS = ['/', '/photo.html'];
 const NARROW_VIEWPORTS = [
@@ -20,7 +21,7 @@ function siteUrl(relativePath) {
 async function fillContactForm(page, overrides = {}) {
     const fields = {
         name: 'Playwright Tester',
-        email: 'tester@example.com',
+        organization: 'Example Robotics',
         message: 'This is an automated smoke test message.',
         ...overrides
     };
@@ -28,9 +29,9 @@ async function fillContactForm(page, overrides = {}) {
     await page.locator('.contact-composer summary').click();
     await page.locator('#contact-name').scrollIntoViewIfNeeded();
     await page.fill('#contact-name', fields.name);
-    await page.fill('#contact-email', fields.email);
+    await page.fill('#contact-organization', fields.organization);
     await page.fill('#contact-message', fields.message);
-    await page.click('#open-email-client-btn');
+    await page.click('#prepare-contact-draft');
 
     return fields;
 }
@@ -133,7 +134,6 @@ test.describe('maintained smoke suite', () => {
         const errors = [];
         page.on('pageerror', (error) => errors.push(error.message));
         await page.addInitScript(() => {
-            window.__portfolioMailtoHandler = () => {};
             Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async () => {} } });
         });
         await page.goto('/', { waitUntil: 'domcontentloaded' });
@@ -141,7 +141,7 @@ test.describe('maintained smoke suite', () => {
 
         // docs/site/STATE.md: every machine is listed by PortfolioState.snapshot() and mirrored on <html>.
         const snapshot = await page.evaluate(() => window.PortfolioState.snapshot());
-        for (const name of ['menu', 'palette', 'dialog', 'goose', 'clippy', 'helper', 'contact', 'email-copy', 'hire', 'lab', 'reconstruction', 'lab-drive', 'lab-experiments', 'brain-lab']) {
+        for (const name of ['menu', 'palette', 'dialog', 'goose', 'clippy', 'helper', 'contact', 'profile-copy', 'hire', 'lab', 'reconstruction', 'lab-drive', 'lab-experiments', 'brain-lab']) {
             expect(snapshot, `machine ${name}`).toHaveProperty(name);
         }
         expect(snapshot).toMatchObject({ menu: 'closed', palette: 'closed', goose: 'idle', lab: 'drive', hire: 'robotics', contact: 'editing' });
@@ -167,13 +167,13 @@ test.describe('maintained smoke suite', () => {
         await expect(html).toHaveAttribute('data-hire-state', 'ai');
         await expect(page.locator('#hire-role-panel')).toHaveAttribute('aria-labelledby', 'hire-tab-ai');
 
-        // A double click used to leave "Copied Email" on the button for good.
-        const copyEmail = page.locator('#copy-email-address');
-        const baseLabel = (await copyEmail.innerText()).trim();
-        await copyEmail.click();
-        await copyEmail.click();
-        await expect(copyEmail).toHaveText(baseLabel, { timeout: 5000 });
-        await expect(html).toHaveAttribute('data-email-copy-state', 'idle');
+        // The copy button resets after rapid clicks.
+        const copyProfile = page.locator('#copy-profile-link');
+        const baseLabel = (await copyProfile.innerText()).trim();
+        await copyProfile.click();
+        await copyProfile.click();
+        await expect(copyProfile).toHaveText(baseLabel, { timeout: 5000 });
+        await expect(html).toHaveAttribute('data-profile-copy-state', 'idle');
 
         // "Build another draft" returns to the form with what was typed.
         const fields = await fillContactForm(page, { name: 'State Tester' });
@@ -259,10 +259,6 @@ test.describe('maintained smoke suite', () => {
 
         await page.addInitScript(() => {
             window.__copiedText = '';
-            window.__mailtoAttempts = [];
-            window.__portfolioMailtoHandler = (url) => {
-                window.__mailtoAttempts.push(url);
-            };
 
             Object.defineProperty(navigator, 'clipboard', {
                 configurable: true,
@@ -341,20 +337,22 @@ test.describe('maintained smoke suite', () => {
         await expect(page.locator('#click-message')).not.toHaveText('');
 
         await expect(page.locator('#contact a[href="cv.html"]')).toBeVisible();
-        await expect(page.locator('#contact a[download]')).toHaveAttribute('href', 'assets/cv/yuval-grimberg-master-cv-september-2026.pdf');
+        await expect(page.locator('#contact a[download]')).toHaveAttribute('href', 'assets/cv/yuval-grimberg-cv.zip');
 
         const fields = await fillContactForm(page);
         const success = page.locator('#contact-success');
         await expect(success).toBeVisible();
-        await expect(success).toHaveAttribute('data-contact-sent', 'true');
-        await expect(page.locator('#email-preview')).toContainText(fields.name);
-        await expect(page.locator('#email-preview')).toContainText(fields.email);
+        const draftHeading = success.getByRole('heading', { name: 'Message Draft Ready' });
+        await expect(draftHeading).toBeFocused();
+        await expect(draftHeading).toBeInViewport();
+        await expect(page.locator('#message-preview')).toContainText(fields.name);
+        await expect(page.locator('#message-preview')).toContainText(fields.organization);
+        await expect(success.getByRole('link', { name: 'Open LinkedIn' })).toHaveAttribute('href', LINKEDIN_PROFILE_URL);
 
-        const copyButton = page.locator('#copy-email-content');
+        const copyButton = page.locator('#copy-message-draft');
         await copyButton.click();
         await expect(copyButton).toHaveText(/Copied!/);
-        await expect.poll(() => page.evaluate(() => window.__copiedText)).toContain(fields.name);
-        await expect.poll(() => page.evaluate(() => window.__mailtoAttempts.length)).toBe(1);
+        await expect.poll(() => page.evaluate(() => window.__copiedText)).toContain(fields.message);
 
         expect(pageErrors).toEqual([]);
     });
@@ -383,15 +381,20 @@ test.describe('maintained smoke suite', () => {
 
         await page.goto(siteUrl('index.html'), { waitUntil: 'domcontentloaded' });
 
-        const directEmail = page.locator('#contact a[href="mailto:contact-removed@example.invalid"]');
-        await expect(directEmail).toHaveAttribute('href', 'mailto:contact-removed@example.invalid');
-        await expect(directEmail).toContainText('contact-removed@example.invalid');
+        const directContact = page.locator('#contact').getByRole('link', { name: 'Message me on LinkedIn' });
+        await expect(directContact).toHaveAttribute('href', LINKEDIN_PROFILE_URL);
+        const copyProfileButton = page.locator('#copy-profile-link');
+        await copyProfileButton.scrollIntoViewIfNeeded();
+        await copyProfileButton.click();
+        await expect(page.locator('#copy-profile-status')).toContainText('LinkedIn link copied');
+        await expect.poll(() => page.evaluate(() => window.__copiedText)).toBe(LINKEDIN_PROFILE_URL);
 
-        const copyEmailButton = page.locator('#copy-email-address');
-        await copyEmailButton.scrollIntoViewIfNeeded();
-        await copyEmailButton.click();
-        await expect(page.locator('#copy-email-status')).toContainText('Email copied');
-        await expect.poll(() => page.evaluate(() => window.__copiedText)).toBe('contact-removed@example.invalid');
+        await page.getByRole('button', { name: 'Request Game' }).click();
+        const nomination = page.getByRole('dialog', { name: 'Suggest a Retro Entry' });
+        const nominationLink = nomination.getByRole('link', { name: 'Message on LinkedIn' });
+        await expect(nominationLink).toHaveAttribute('href', LINKEDIN_PROFILE_URL);
+        await expect(nominationLink).toHaveAttribute('target', '_blank');
+        await nomination.getByRole('button', { name: 'Maybe Later' }).click();
 
         const gooseTerrorButton = page.locator('#goose-terror-button');
         await gooseTerrorButton.scrollIntoViewIfNeeded();
@@ -434,10 +437,6 @@ test.describe('maintained smoke suite', () => {
 
         await page.addInitScript(() => {
             window.__fallbackCopiedText = '';
-            window.__mailtoAttempts = [];
-            window.__portfolioMailtoHandler = (url) => {
-                window.__mailtoAttempts.push(url);
-            };
 
             Object.defineProperty(navigator, 'clipboard', {
                 configurable: true,
@@ -464,14 +463,14 @@ test.describe('maintained smoke suite', () => {
         await page.goto(siteUrl('index.html'), { waitUntil: 'domcontentloaded' });
         const fields = await fillContactForm(page, {
             name: 'Fallback Tester',
-            email: 'fallback@example.com'
+            organization: ''
         });
 
-        const copyButton = page.locator('#copy-email-content');
+        const copyButton = page.locator('#copy-message-draft');
         await copyButton.click();
         await expect(copyButton).toHaveText(/Copied!/);
         await expect.poll(() => page.evaluate(() => window.__fallbackCopiedText)).toContain(fields.name);
-        await expect.poll(() => page.evaluate(() => window.__mailtoAttempts.length)).toBe(1);
+        await expect(page.locator('#message-preview')).not.toContainText('Organization:');
     });
 
     test('mobile drawer works on the maintained pages for mobile projects', async ({ page }, testInfo) => {

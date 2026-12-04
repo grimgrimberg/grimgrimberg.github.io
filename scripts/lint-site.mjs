@@ -71,8 +71,8 @@ for (const filePath of checkedHtmlPages) {
         record(filePath, 'contains javascript: links');
     }
 
-    if (/href\s*=\s*["'](?:tel:|https?:\/\/(?:wa\.me|[^"']*whatsapp)|[^"']*calendar)/i.test(normalized)) {
-        record(filePath, 'contains a phone, WhatsApp, or calendar contact link');
+    if (/href\s*=\s*["'](?:mailto:|tel:|https?:\/\/(?:wa\.me|[^"']*whatsapp)|[^"']*calendar)/i.test(normalized)) {
+        record(filePath, 'contains an email, phone, WhatsApp, or calendar contact link');
     }
 
     if (/<script\b[^>]+src=["']https?:\/\//i.test(normalized)) {

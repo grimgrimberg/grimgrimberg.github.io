@@ -9,7 +9,7 @@ Use the portfolio overview for questions about Yuval's path planning, control, a
 ## Portfolio
 
 - [Portfolio overview](https://grimgrimberg.github.io/index.md): Engineering focus, selected projects and contact links.
-- [Public CV](https://grimgrimberg.github.io/cv.md): Experience, technical skills and education.
+- [Public CV](https://grimgrimberg.github.io/cv.html): Experience, technical skills and education.
 - [Fly101 project notes](https://grimgrimberg.github.io/fly101.md): A spiking fruit-fly connectome driving a simulated robot arm, with measured results and limitations.
 
 ## Optional
