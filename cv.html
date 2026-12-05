@@ -135,19 +135,38 @@
                 <h2 class="text-2xl font-black mb-5">Experience</h2>
                 <div class="space-y-5 text-gray-300">
                     <div>
-                        <h3 class="font-bold text-white">Software Developer, UGV Defense Project</h3>
-                        <p class="text-sm text-tech-cyan">July–September 2026 · full-time</p>
-                        <p>Developed a shared Python backend and operator interfaces for command handling, telemetry, and diagnostics. Added logging across four components, thread-timing diagnostics, watchdogs, and heartbeat handling.</p>
+                        <h3 class="font-bold text-white">Robotics Software Developer (MVP Project), UGV Defense Project</h3>
+                        <p class="text-sm text-tech-cyan">2026</p>
+                        <ul class="mt-2 space-y-2 list-disc list-inside">
+                            <li>Re-architected a monolithic legacy Pygame application into an object-oriented Python backend, modularizing command handling, telemetry, and diagnostics to power multiple operator UIs.</li>
+                            <li>Designed logging across four components and thread-timing diagnostics in a ROS 2 stack on NVIDIA Jetson hardware to trace stalled commands, communication delays, and failsafe activation.</li>
+                            <li>Implemented watchdog and heartbeat handling, fault diagnostics, and automated recovery procedures after tracing system failures to an overheating steering controller.</li>
+                            <li>Managed RTK implementation, MAVROS communication, EKF state estimation, and flight/mission planner integration, resolving heading and coordinate-frame discrepancies through calibration and field checks while contributing control interfaces, clock synchronization, and Git workflows.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white">Planning &amp; Control Lead, BGR Formula Student</h3>
+                        <p class="text-sm text-tech-cyan">2023–2025 · student team</p>
+                        <ul class="mt-2 space-y-2 list-disc list-inside">
+                            <li>Led a five-developer planning and control team, bridging mechanical vehicle dynamics and software architecture to implement a cone-based autonomous navigation pipeline.</li>
+                            <li>Evaluated optimal controllers (MPC, LQR, LQG) in simulation before pragmatically deploying a kinematic bicycle model with an adapted planner, Pure Pursuit, Stanley steering, and curvature-based PID speed control.</li>
+                            <li>Adapted an existing Formula Student planner to connect cone detections with a B-spline centerline, curvature estimates, and steering and speed commands, validating performance in simulation and on physical steering and wheel actuators.</li>
+                            <li>Co-developed ego-centric navigation for operation without a working IMU, achieving closed-loop autonomous driving on the physical racecar.</li>
+                        </ul>
+                        <p class="mt-2">
+                            <a href="https://github.com/grimgrimberg/BGR_PathPlanning_Control" class="text-tech-cyan" target="_blank" rel="noopener noreferrer">Project ↗</a> ·
+                            <a href="https://www.icar.co.il/magazine_4.25/bjomf3jtye/" class="text-tech-cyan" target="_blank" rel="noopener noreferrer">iCar article ↗</a>
+                        </p>
                     </div>
                     <div>
                         <h3 class="font-bold text-white">SpaceLab Mentor, Ramon Foundation / Horizon Space</h3>
-                        <p class="text-sm text-tech-cyan">2022-2024</p>
-                        <p>Mentored high-school students through project-based space technology and aerospace learning.</p>
+                        <p class="text-sm text-tech-cyan">2022–2024</p>
+                        <p>Mentored student teams in space engineering and STEM.</p>
                     </div>
                     <div>
-                        <h3 class="font-bold text-white">Intern, SCD Semiconductor Devices</h3>
-                        <p class="text-sm text-tech-cyan">2013-2014</p>
-                        <p>Wafer characterization, clean-room duties and administrative work.</p>
+                        <h3 class="font-bold text-white">QA Intern, SCD Semiconductor Devices</h3>
+                        <p class="text-sm text-tech-cyan">2013–2014</p>
+                        <p>Conducted hardware/system quality assurance and technical testing.</p>
                     </div>
                 </div>
             </div>
@@ -170,10 +189,9 @@
         <section class="glass-effect rounded-2xl p-6">
             <h2 class="text-2xl font-black mb-4">Volunteer Work</h2>
             <p class="text-gray-300">
-                SpaceIL Educator, 2018-2019: delivered educational content about space exploration and STEM for younger
-                audiences.
+                SpaceIL Educator, 2018–2019. Delivered STEM workshops inspired by the Beresheet lunar mission.
             </p>
-            <p class="mt-6 text-sm text-gray-400">Updated September 2026. The interactive website labs are simplified educational models, separate from the linked project implementations.</p>
+            <p class="mt-6 text-sm text-gray-400">Updated October 2026. The interactive website labs are simplified educational models, separate from the linked project implementations.</p>
             <div class="mt-6 flex flex-wrap gap-3">
                 <a href="index.html#contact"
                     class="inline-flex min-h-11 items-center rounded-full bg-tech-purple px-5 font-black text-tech-dark">Contact Yuval</a>
