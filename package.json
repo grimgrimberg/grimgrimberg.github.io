@@ -26,10 +26,10 @@
   },
   "homepage": "https://github.com/grimgrimberg/grimgrimberg.github.io#readme",
   "devDependencies": {
-    "@playwright/test": "^1.54.2",
-    "@tailwindcss/cli": "^4.1.17",
-    "autoprefixer": "^10.4.21",
-    "postcss": "^8.5.3",
-    "tailwindcss": "^4.1.17"
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5"
   }
 }
